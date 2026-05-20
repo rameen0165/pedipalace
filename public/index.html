@@ -52,13 +52,14 @@
             <div class="flex flex-wrap gap-4 justify-center mb-12">
                 <select id="categoryFilter" class="px-6 py-3 border-2 border-gray-200 rounded-xl text-lg font-semibold focus:border-red-500 focus:outline-none">
     <option value=""> All Categories</option>
-    <option value="Running">🏃 Running</option>
-    <option value="Casual">👟 Casual</option>
-    <option value="Heels">👠 Heels</option>
-    <option value="Flats">👡 Flats</option>
+<option value="Runners">Running</option>
+<option value="Men Casual">Men Casual</option>
+<option value="Men flats">Men flats</option>
+<option value="Heels">Heels</option>
+<option value="Women flats">Women flats</option>
 </select>
-                <input type="range" id="priceFilter" min="0" max="200" value="200" class="w-48 h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-500">
-                <span id="priceValue" class="px-6 py-3 bg-gray-100 rounded-xl font-semibold text-lg">$0 - $200</span>
+                <input type="range" id="priceFilter" min="0" max="7000" value="7000" class="w-48 h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-500">
+                <span id="priceValue" class="px-6 py-3 bg-gray-100 rounded-xl font-semibold text-lg">Rs.0 - Rs.7000</span>
                 <button onclick="clearFilters()" class="px-8 py-3 bg-gray-200 hover:bg-gray-300 text-lg font-semibold rounded-xl transition">Clear Filters</button>
             </div>
         </div>
@@ -69,7 +70,7 @@
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center mb-16">
                 <h2 class="text-5xl font-black text-gray-800">Featured Collection</h2>
-                <a href="/product.html?id=1" class="text-2xl font-bold text-red-500 hover:text-red-600">View All →</a>
+                <a href="/product.html?id=${shoes}" class="text-2xl font-bold text-red-500 hover:text-red-600">View All →</a>
             </div>
             <div id="shoesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                 <!-- Products load here -->
@@ -197,7 +198,7 @@
                        (searchTerm === '' || shoe.name.toLowerCase().includes(searchTerm) || shoe.brand.toLowerCase().includes(searchTerm));
             });
 
-            document.getElementById('priceValue').textContent = `$0 - $${maxPrice}`;
+            document.getElementById('priceValue').textContent = `Rs.0 - Rs.${maxPrice}`;
             displayShoes();
         }
         
@@ -205,7 +206,7 @@
 
         function clearFilters() {
             document.getElementById('categoryFilter').value = '';
-            document.getElementById('priceFilter').value = 200;
+            document.getElementById('priceFilter').value = 7000;
             document.getElementById('searchInput').value = '';
             filterProducts();
         }
